@@ -1,0 +1,536 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WebXpress - Perfekte Websites für das Handwerk</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+        
+        body {
+            line-height: 1.6;
+            color: #333;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* Header */
+        .header {
+            background-color: #fff;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            padding: 20px 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        
+        .header .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            font-size: 28px;
+            font-weight: bold;
+            color: #2c3e50;
+            text-decoration: none;
+        }
+        
+        .contact-info {
+            text-align: right;
+            font-size: 14px;
+        }
+        
+        .contact-info .email {
+            font-weight: bold;
+            color: #3498db;
+            font-size: 16px;
+        }
+        
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, #3498db, #2c3e50);
+            color: white;
+            padding: 80px 0;
+            text-align: center;
+        }
+        
+        .hero h1 {
+            font-size: 48px;
+            margin-bottom: 20px;
+        }
+        
+        .hero .subtitle {
+            font-size: 24px;
+            margin-bottom: 40px;
+            font-weight: 300;
+        }
+        
+        .hero .description {
+            font-size: 18px;
+            max-width: 800px;
+            margin: 0 auto 40px;
+        }
+        
+        /* Services Section */
+        .services {
+            padding: 80px 0;
+            background-color: #f8f9fa;
+        }
+        
+        .section-title {
+            text-align: center;
+            font-size: 36px;
+            margin-bottom: 60px;
+            color: #2c3e50;
+        }
+        
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+            margin-bottom: 60px;
+        }
+        
+        .service-item {
+            background: white;
+            padding: 40px 20px;
+            border-radius: 10px;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+        }
+        
+        .service-item:hover {
+            transform: translateY(-5px);
+        }
+        
+        .service-item i {
+            font-size: 48px;
+            color: #3498db;
+            margin-bottom: 20px;
+        }
+        
+        .service-item h3 {
+            font-size: 24px;
+            margin-bottom: 15px;
+            color: #2c3e50;
+        }
+        
+        .service-item p {
+            font-size: 16px;
+            line-height: 1.6;
+        }
+        
+        /* Examples Section */
+        .examples {
+            padding: 80px 0;
+        }
+        
+        .examples-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 40px;
+        }
+        
+        .example-item {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+        }
+        
+        .example-item:hover {
+            transform: translateY(-10px);
+        }
+        
+        .example-image {
+            height: 200px;
+            background-size: cover;
+            background-position: center;
+            position: relative;
+        }
+        
+        .example-image.friseur {
+            background-image: url('https://cdn1.genspark.ai/user-upload-image/gpt_image_generated/681102b9-b1d4-4525-8840-77fba642ba4f_wm');
+        }
+        
+        .example-image.eisdiele {
+            background-image: url('https://cdn1.genspark.ai/user-upload-image/gpt_image_generated/3d71344d-9687-4acb-8269-cfa8878a4b24');
+        }
+        
+        .example-content {
+            padding: 30px;
+        }
+        
+        .example-content h3 {
+            font-size: 24px;
+            margin-bottom: 15px;
+            color: #2c3e50;
+        }
+        
+        .example-content p {
+            margin-bottom: 20px;
+            color: #666;
+        }
+        
+        .btn {
+            display: inline-block;
+            background-color: #3498db;
+            color: white;
+            padding: 12px 30px;
+            text-decoration: none;
+            border-radius: 25px;
+            font-weight: 600;
+            transition: background-color 0.3s;
+        }
+        
+        .btn:hover {
+            background-color: #2980b9;
+        }
+        
+        /* Pricing Section */
+        .pricing {
+            padding: 80px 0;
+            background-color: #f8f9fa;
+        }
+        
+        .pricing-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .pricing-card {
+            background: white;
+            padding: 40px 30px;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            border: 3px solid #3498db;
+        }
+        
+        .pricing-card h3 {
+            font-size: 28px;
+            margin-bottom: 20px;
+            color: #2c3e50;
+        }
+        
+        .price {
+            font-size: 48px;
+            font-weight: bold;
+            color: #3498db;
+            margin-bottom: 10px;
+        }
+        
+        .price-period {
+            color: #666;
+            margin-bottom: 30px;
+        }
+        
+        .features {
+            list-style: none;
+            margin-bottom: 30px;
+        }
+        
+        .features li {
+            padding: 8px 0;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .features li:last-child {
+            border-bottom: none;
+        }
+        
+        .features i {
+            color: #27ae60;
+            margin-right: 10px;
+        }
+        
+        /* Contact Section */
+        .contact {
+            padding: 80px 0;
+        }
+        
+        .contact-content {
+            text-align: center;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        
+        .contact h2 {
+            font-size: 36px;
+            margin-bottom: 30px;
+            color: #2c3e50;
+        }
+        
+        .contact-info-large {
+            font-size: 24px;
+            margin-bottom: 20px;
+        }
+        
+        .contact-info-large .email {
+            color: #3498db;
+            font-weight: bold;
+        }
+        
+        .contact-info-large .phone {
+            color: #2c3e50;
+        }
+        
+        /* Impressum Section */
+        .impressum {
+            padding: 60px 0;
+            background-color: #f8f9fa;
+        }
+        
+        .impressum h3 {
+            font-size: 24px;
+            margin-bottom: 20px;
+            color: #2c3e50;
+        }
+        
+        .impressum-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .impressum p {
+            margin-bottom: 15px;
+        }
+        
+        /* Footer */
+        .footer {
+            background-color: #2c3e50;
+            color: white;
+            padding: 40px 0;
+            text-align: center;
+        }
+        
+        .footer p {
+            margin-bottom: 10px;
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 36px;
+            }
+            
+            .hero .subtitle {
+                font-size: 20px;
+            }
+            
+            .header .container {
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            .services-grid,
+            .examples-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .pricing-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <a href="#" class="logo">WebXpress</a>
+            <div class="contact-info">
+                <div class="email"><a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="adccc1ccc383cfdfd8c3c8d9d9cceddddfc2d9c2c383c0c8">[email&#160;protected]</a></div>
+                <div>Tel: 09429 947796</div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <h1>Professionelle Websites für das Handwerk</h1>
+            <div class="subtitle">599€ - Fertig. Punkt.</div>
+            <div class="description">
+                Wir erstellen professionelle Websites für Handwerksbetriebe - einfach, schnell und ohne versteckte Kosten. In nur 48 Stunden haben Sie Ihre fertige Website.
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section class="services">
+        <div class="container">
+            <h2 class="section-title">Was Sie bekommen</h2>
+            <div class="services-grid">
+                <div class="service-item">
+                    <i class="fas fa-laptop-code"></i>
+                    <h3>Vollständige Website</h3>
+                    <p>5 Seiten mit allem was Sie brauchen: Home, Über uns, Services, Galerie und Kontakt</p>
+                </div>
+                <div class="service-item">
+                    <i class="fas fa-mobile-alt"></i>
+                    <h3>Mobile-optimiert</h3>
+                    <p>Ihre Website funktioniert perfekt auf jedem Handy, Tablet und Computer</p>
+                </div>
+                <div class="service-item">
+                    <i class="fas fa-images"></i>
+                    <h3>Bildergalerie</h3>
+                    <p>Zeigen Sie Ihre besten Arbeiten in einer ansprechenden Galerie</p>
+                </div>
+                <div class="service-item">
+                    <i class="fas fa-map-marker-alt"></i>
+                    <h3>Google-Integration</h3>
+                    <p>Ihre Kunden finden Sie sofort über Google Maps und lokale Suche</p>
+                </div>
+                <div class="service-item">
+                    <i class="fas fa-envelope"></i>
+                    <h3>Kontaktformular</h3>
+                    <p>Kunden können Sie direkt über die Website erreichen</p>
+                </div>
+                <div class="service-item">
+                    <i class="fas fa-clock"></i>
+                    <h3>Fertig in 48h</h3>
+                    <p>Keine wochenlange Wartezeit - Ihre Website ist in 2 Tagen online</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Examples Section -->
+    <section class="examples">
+        <div class="container">
+            <h2 class="section-title">Unsere Beispiel-Websites</h2>
+            <div class="examples-grid">
+                <div class="example-item">
+                    <div class="example-image friseur"></div>
+                    <div class="example-content">
+                        <h3>Friseursalon</h3>
+                        <p>Sehen Sie, wie eine professionelle Website für einen Friseursalon aussehen kann.</p>
+                        <a href="https://abrunett1234.github.io/abr.github.io/" target="_blank" class="btn">Beispiel ansehen</a>
+                    </div>
+                </div>
+                <div class="example-item">
+                    <div class="example-image eisdiele"></div>
+                    <div class="example-content">
+                        <h3>Eisdiele</h3>
+                        <p>Eine ansprechende Website für eine Eisdiele mit appetitlichen Bildern.</p>
+                        <a href="https://abrunett1234.github.io/alanbrunetta.github.io/" target="_blank" class="btn">Beispiel ansehen</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pricing Section -->
+    <section class="pricing">
+        <div class="container">
+            <h2 class="section-title">Zwei Zahlungsweisen - eine Leistung</h2>
+            <div class="pricing-grid">
+                <div class="pricing-card">
+                    <h3>Einmalzahlung</h3>
+                    <div class="price">599€</div>
+                    <div class="price-period">einmalig</div>
+                    <ul class="features">
+                        <li><i class="fas fa-check"></i> Vollständige Website (5 Seiten)</li>
+                        <li><i class="fas fa-check"></i> Mobile-optimiert</li>
+                        <li><i class="fas fa-check"></i> Google-Maps Integration</li>
+                        <li><i class="fas fa-check"></i> Kontaktformular</li>
+                        <li><i class="fas fa-check"></i> Bildergalerie</li>
+                        <li><i class="fas fa-check"></i> 12 Monate Hosting inklusive</li>
+                        <li><i class="fas fa-check"></i> Fertig in 48 Stunden</li>
+                    </ul>
+                </div>
+                <div class="pricing-card">
+                    <h3>Ratenzahlung</h3>
+                    <div class="price">49,90€</div>
+                    <div class="price-period">monatlich für 12 Monate</div>
+                    <ul class="features">
+                        <li><i class="fas fa-check"></i> Vollständige Website (5 Seiten)</li>
+                        <li><i class="fas fa-check"></i> Mobile-optimiert</li>
+                        <li><i class="fas fa-check"></i> Google-Maps Integration</li>
+                        <li><i class="fas fa-check"></i> Kontaktformular</li>
+                        <li><i class="fas fa-check"></i> Bildergalerie</li>
+                        <li><i class="fas fa-check"></i> 12 Monate Hosting inklusive</li>
+                        <li><i class="fas fa-check"></i> Fertig in 48 Stunden</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact">
+        <div class="container">
+            <div class="contact-content">
+                <h2>Kontaktieren Sie mich</h2>
+                <div class="contact-info-large">
+                    <div class="email"><a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="e6878a8788c88494938883929287a6969489928988c88b83">[email&#160;protected]</a></div>
+                    <div class="phone">09429 947796</div>
+                </div>
+                <p>Rufen Sie mich an oder schreiben Sie mir eine E-Mail. Ich berate Sie gerne kostenlos und unverbindlich.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Impressum Section -->
+    <section class="impressum">
+        <div class="container">
+            <div class="impressum-content">
+                <h3>Impressum</h3>
+                <p><strong>Angaben gemäß § 5 TMG:</strong></p>
+                <p>
+                    Alan Brunetta<br>
+                    Römerstr. 5<br>
+                    94345 Obermotzing
+                </p>
+                
+                <p><strong>Kontakt:</strong></p>
+                <p>
+                    Telefon: 09429 947796<br>
+                    E-Mail: <a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="bfded3ded191ddcdcad1dacbcbdeffcfcdd0cbd0d191d2da">[email&#160;protected]</a>
+                </p>
+                
+                <p><strong>Haftung für Inhalte:</strong></p>
+                <p>
+                    Als Diensteanbieter sind wir gemäß § 7 Abs.1 TMG für eigene Inhalte auf diesen Seiten nach den
+                    allgemeinen Gesetzen verantwortlich. Nach §§ 8 bis 10 TMG sind wir als Diensteanbieter jedoch nicht
+                    verpflichtet, übermittelte oder gespeicherte fremde Informationen zu überwachen oder nach Umständen
+                    zu forschen, die auf eine rechtswidrige Tätigkeit hinweisen.
+                </p>
+                
+                <p><strong>Bildnachweise:</strong></p>
+                <p>
+                    Die auf dieser Website verwendeten Bilder sind urheberrechtlich geschützt und wurden rechtmäßig erworben oder erstellt.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p><strong>WebXpress</strong></p>
+            <p>Perfekte Websites für das Handwerk</p>
+            <p>&copy; 2025 Alan Brunetta. Alle Rechte vorbehalten.</p>
+        </div>
+    </footer>
+<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script defer src="https://static.cloudflareinsights.com/beacon.min.js/vcd15cbe7772f49c399c6a5babf22c1241717689176015" integrity="sha512-ZpsOmlRQV6y907TI0dKBHq9Md29nnaEIPlkf84rnaERnq6zvWvPUqr2ft8M1aS28oN72PdrCzSjY4U6VaAw1EQ==" data-cf-beacon='{"rayId":"96bfba51488d1e26","serverTiming":{"name":{"cfExtPri":true,"cfEdge":true,"cfOrigin":true,"cfL4":true,"cfSpeedBrain":true,"cfCacheStatus":true}},"version":"2025.7.0","token":"4edd5f8ec12a48cfa682ab8261b80a79"}' crossorigin="anonymous"></script>
+</body>
+</html>
